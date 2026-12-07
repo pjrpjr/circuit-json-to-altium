@@ -11,6 +11,33 @@ const outline = [board({ width: 50, height: 30 })]
 const cases: Array<{ name: string; elements: CircuitElement[] }> = [
   { name: "outline-only", elements: outline },
   {
+    name: "manual paste expansion",
+    elements: [
+      ...outline,
+      {
+        type: "pcb_smtpad",
+        pcb_smtpad_id: "pad",
+        shape: "rect",
+        layer: "top",
+        x: 0,
+        y: 0,
+        width: 2,
+        height: 1.4,
+      },
+      {
+        type: "pcb_solder_paste",
+        pcb_solder_paste_id: "paste",
+        pcb_smtpad_id: "pad",
+        shape: "rect",
+        layer: "top",
+        x: 0,
+        y: 0,
+        width: 1.4,
+        height: 0.98,
+      },
+    ],
+  },
+  {
     name: "board cutout",
     elements: [
       ...outline,
