@@ -30,7 +30,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "altiumts": "^0.0.97",
+    "altiumts": "^0.0.98",
     "cfb": "^1.2.2",
     "circuit-json": "0.0.565",
     "color-string": "2.1.4",

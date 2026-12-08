@@ -1,4 +1,8 @@
-import { parseAltiumPcbDoc, serializeAltiumPcbDocToBinary } from "altiumts"
+import {
+  parseAltiumPcbDoc,
+  serializeAltiumPcbDocToBinary,
+  writeAltiumCompoundFile,
+} from "altiumts"
 import CFB from "cfb"
 
 const PASTE_FIELDS = /\|PASTEMASKEXPANSION(?:MODE|_MANUAL)=[^|\r\n]*/giu
@@ -81,7 +85,5 @@ export function serializeAltiumPcbDocWithPasteExpansion(
     throw new Error("Altium pad count changed during serialization")
   stream.content = bytes
   stream.size = bytes.byteLength
-  return new Uint8Array(
-    CFB.write(compound, { fileType: "cfb", type: "buffer" }),
-  )
+  return writeAltiumCompoundFile(compound)
 }

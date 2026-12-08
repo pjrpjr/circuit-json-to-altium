@@ -1,3 +1,4 @@
+import { writeAltiumCompoundFile } from "altiumts"
 import CFB from "cfb"
 import { serializeAltiumPcbDocWithPasteExpansion } from "./serialize-altium-pcb-doc-with-paste-expansion"
 
@@ -47,9 +48,7 @@ export function serializeAltiumPcbDocWithBoardCutouts(
 
   regionStream.content = markedRegions.stream
   regionStream.size = markedRegions.stream.byteLength
-  return new Uint8Array(
-    CFB.write(compoundFile, { fileType: "cfb", type: "buffer" }),
-  )
+  return writeAltiumCompoundFile(compoundFile)
 }
 
 function preparePcbSource(asciiSource: string): PreparedPcbSource {
